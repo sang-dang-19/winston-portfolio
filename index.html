@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Winston Chiem portfolio</title>
+<meta name="claude:search" content="Personal portfolio and resume site for Winston Chiem, styled like a cosy adventure game. Visitors watch a pitch video, read main and side quests, open an inventory of skills, pet three pixel animals, make it snow shorts, pop a balloon and get flipped off by a photo. Also works as an online CV.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Winston Chiem. University of Melbourne Commerce graduate in strategy, market entry and operations.">
+<!-- Remove this line when Winston is happy for search engines to find the site. -->
+<meta name="robots" content="noindex">
+<link rel="preload" href="assets/fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="#top">Winston Chiem</a>
+  <nav aria-label="Sections">
+    <a href="#quests">Quests</a><a href="#inventory">Inventory</a><a href="#companions">Companions</a><a href="#contact">Contact</a>
+  </nav>
+  <button id="mini" class="btn black" type="button" hidden>Mute</button>
+</header>
+
+<main id="fun">
+  <section class="hero" id="top">
+    <div class="pitch">
+      <video id="pitch" muted loop playsinline preload="metadata" poster="assets/img/pitch-poster.jpg" aria-label="Winston pitches to the camera, takes off his glasses, walks away and throws money in the air">
+        <source src="assets/video/pitch.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="say">
+      <p class="hud"><span class="hearts" aria-hidden="true"></span>Level 24, Commerce class, Melbourne</p>
+      <h1>It’s not just any Fundamental, it’s Winston Fundamental.</h1>
+      <p class="lead">Commerce graduate from the University of Melbourne. Has presented strategy to a CEO and helped run a restaurant floor. Now looking for a graduate role in consulting, transformation or operations.</p>
+      <p class="acts"><a class="btn black" id="hire" href="#contact">Hire Winston</a><button class="btn white" id="pause" type="button">Pause video</button></p>
+    </div>
+    <button class="dialog" id="dialog" type="button">
+      <b id="who">Winston</b><span id="line" aria-live="polite">Embrace the Fundamentals.</span><i aria-hidden="true"></i>
+    </button>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+  <section class="tiles" id="quests">
+    <div class="wrap">
+      <h2>Main quests</h2>
+      <p class="sub">Two countries, two market-entry questions, two presentations to people with much bigger offices.</p>
+      <div class="two">
+        <article>
+          <p class="when">Munich, Germany. Jan to Mar 2024</p>
+          <h3>Told a CEO where to expand. Politely. With slides.</h3>
+          <p class="role">Student Consultant, Market Entry &amp; Commercial Research at Computershare</p>
+          <ul>
+            <li>Assessed expansion across Germany, Austria and Switzerland in a team of four.</li>
+            <li>Researched competitors, customers and regulation, then segmented and prioritised prospective clients.</li>
+            <li>Co-authored the final recommendation and presented it to Computershare’s CEO, senior management and DACH regional managers.</li>
+          </ul>
+        </article>
+        <article>
+          <p class="when">Ho Chi Minh City, Vietnam. Nov 2022 to Jan 2023</p>
+          <h3>Flew to Vietnam to think very hard about Singapore.</h3>
+          <p class="role">Student Consultant, Market Entry Strategy at vBase Digital</p>
+          <ul>
+            <li>Assessed Singapore market-entry opportunities as part of a consulting team.</li>
+            <li>Narrowed broad market, customer and competitor research into target segments and priority locations.</li>
+            <li>Helped build the report, presentation and prioritisation matrix, and presented to a senior manager.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h2 class="next">Side quests</h2>
+      <p class="sub">Where the theory met a Friday dinner rush.</p>
+      <div class="side">
+        <figure class="snap flip">
+          <img src="assets/img/menu-1.jpg" width="773" height="1069" alt="Winston, open-mouthed, holding up a restaurant drinks menu" loading="lazy">
+          <img src="assets/img/menu-2.jpg" width="773" height="1070" alt="" loading="lazy">
+          <figcaption>Conducting competitor research</figcaption>
+        </figure>
+        <div class="list">
+          <article>
+            <p class="when">Melbourne. Jan 2024 to Oct 2026</p>
+            <h3>The boss is family. Literally.</h3>
+            <p class="role">Front of House &amp; Operations at Nam Son Restaurant</p>
+            <p>Handled staffing, supplier ordering and pricing, cash reconciliation and customer issues. Redesigned menus and service workflows. Coordinated rosters of 5 to 6 per shift, and spotted growing demand from Chinese-speaking customers that led to hiring a multilingual waiter.</p>
+          </article>
+          <article>
+            <p class="when">Melbourne. Mar to Aug 2026</p>
+            <h3>Pressed every button so you don’t have to.</h3>
+            <p class="role">Testing Specialist at Inner Range</p>
+            <p>Production testing and device programming at a Melbourne maker of security and access-control systems.</p>
+          </article>
+          <article>
+            <p class="when">Melbourne. Jan 2021 to Jul 2023</p>
+            <h3>The greyhounds were fast. The kitchen pass was faster.</h3>
+            <p class="role">Front of House Operations at Sandown Greyhound Racing Club</p>
+            <p>Ran guest service, kitchen-pass flow and bar across restaurant shifts and private functions, while the front-of-house team grew from one or two people to five.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="school">
+    <div class="wrap split">
+      <button class="snap think" id="think" type="button" aria-pressed="false">
+        <img src="assets/img/iso-1.jpg" width="1100" height="1017" alt="Winston, fingers to forehead, in deep thought beside an ISO 21001 poster at FPT University" loading="lazy">
+        <img src="assets/img/iso-2.jpg" width="900" height="1108" alt="" loading="lazy">
+        <span class="cap" id="thinkcap">Thinking about quality management. Tap to think harder.</span>
+      </button>
+      <div>
+        <h2>Training grounds</h2>
+        <dl>
+          <dt>University of Melbourne</dt>
+          <dd>Bachelor of Commerce, majoring in Management and Marketing. Strategy, market research, economics, quantitative analysis, buyer behaviour and organisational management.</dd>
+          <dt>FPT University, Vietnam</dt>
+          <dd>International Business, Nov to Dec 2022. Selected for Melbourne’s International Business Experience to study where Vietnam’s economy is heading.</dd>
+          <dt>Salesian College Chadstone</dt>
+          <dd>2013 to 2019. The tutorial level.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="bag" id="inventory">
+    <div class="wrap split">
+      <div>
+        <h2>Inventory</h2>
+        <div class="slots" id="slots" role="group" aria-label="Skills"></div>
+        <div class="info" aria-live="polite"><h3 id="iname"></h3><p id="itext"></p></div>
+      </div>
+      <figure class="snap">
+        <img src="assets/img/nails.jpg" width="900" height="1149" alt="Winston in a nail salon armchair, inspecting his black and white nails while on his phone" loading="lazy">
+        <figcaption>Attention to detail</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="field" id="companions">
+    <div class="wrap">
+      <h2>Companions</h2>
+      <p class="sub">A rabbit, a lizard and a parrot. Every party needs a balanced build. Tap to pet.</p>
+      <div class="pets" id="pets"></div>
+    </div>
+  </section>
+
+  <section class="snow" id="snow">
+    <div class="fall" id="fall" aria-hidden="true"></div>
+    <div class="wrap split">
+      <img class="cover" src="assets/img/shorts-in-the-snow.jpg" width="720" height="720" alt="Shorts in the Snow cover art: two pairs of bright patterned shorts in a blizzard" loading="lazy">
+      <div>
+        <h2>He used to run in shorts. In the snow.</h2>
+        <p class="lead">Winston is a David Goggins fan, which explains it but does not excuse it. The method is simple: turn up, do the basics, do them again when it’s unpleasant. Employers call this resilience. His knees had other words.</p>
+        <p class="acts"><button class="btn white" id="snowbtn" type="button" aria-pressed="false">Make it snow shorts</button><button class="btn black" id="song" type="button" hidden>Play the song</button><button class="btn white" id="harder" type="button">Run harder</button></p>
+      </div>
+    </div>
+    <div class="track" aria-hidden="true"><div id="runner"></div></div>
+  </section>
+
+  <section class="tiles award">
+    <div class="wrap split">
+      <figure class="frame">
+        <img src="assets/img/smile.jpg" width="900" height="1177" alt="Winston giving a thumbs up beside a McDonald's Vietnam employee of the quarter poster, holding a blue balloon" loading="lazy">
+        <img src="assets/img/straight.jpg" width="900" height="1178" alt="" loading="lazy">
+      </figure>
+      <div>
+        <h2>Employee of the Quarter*</h2>
+        <p class="lead">*Not Winston. Winston was standing next to it.</p>
+        <p>The award belongs to a hard-working crew member at McDonald’s Giga Mall. Winston was a customer. He did get a balloon.</p>
+        <button id="balloon" type="button" aria-label="Pop the balloon"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" id="contact">
+    <div class="wrap split">
+      <div>
+        <h2>He has left the room. You can still catch him.</h2>
+        <p class="lead">Open to graduate roles in consulting, business transformation, operations and implementation advisory.</p>
+        <p class="acts"><a class="btn black" data-contact href="#">Find Winston on LinkedIn</a><button class="btn white" id="rain" type="button">Throw money</button></p>
+      </div>
+      <button class="snap" id="flipoff" type="button">
+        <img src="assets/img/bakery.jpg" width="790" height="1140" alt="Winston in a white t-shirt gesturing at the camera in front of a bakery counter" loading="lazy">
+        <span class="cap" id="flipcap" aria-live="polite">Thank you for your time. Tap for feedback.</span>
+      </button>
+    </div>
+    <footer class="wrap"><span>Winston Chiem, Melbourne</span><span>Jokes are jokes. Jobs and dates are real.</span></footer>
+  </section>
+</main>
+
+<div id="cash" aria-hidden="true"></div>
+<script src="script.js"></script>
+</body>
+</html>
