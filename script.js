@@ -50,7 +50,9 @@ let job = 0;
 const openJob = n => {
   job = (n + jobs.length) % jobs.length;
   const a = jobs[job];
-  $('fileart').src = a.querySelector('img').src;
+  const pic = a.querySelector('.meme').dataset;
+  $('fileart').src = pic.art;
+  $('fileart').alt = pic.alt;
   $('fileh').textContent = a.querySelector('.open').textContent;
   const role = document.createElement('p');
   role.textContent = a.querySelector('.meta').textContent.split(',')[0];
@@ -107,7 +109,7 @@ $('tally').onclick = () => {
   if (left) toast(`Find five hidden fundamentals. ${HINTS[left]}`); else certify();
 };
 
-// The board watches, and has opinions
+// The board has opinions
 const SAYS = [
   ['Invest in carrots.', 'More carrots.', 'I move to adjourn.'],
   ['Have we considered the risk?', 'I am the risk.', '...'],
@@ -121,16 +123,17 @@ const SAYS = [
     clearTimeout(b.t); b.t = setTimeout(() => { b.firstElementChild.textContent = ''; }, 2600);
   };
 });
-const eyes = [...document.querySelectorAll('.eye')];
-addEventListener('pointermove', e => {
-  const box = $('board').getBoundingClientRect();
-  if (box.bottom < 0 || box.top > innerHeight) return;
-  eyes.forEach(el => {
-    const r = el.ownerSVGElement.getBoundingClientRect();
-    const a = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2);
-    el.setAttribute('transform', `translate(${(Math.cos(a) * 4).toFixed(1)} ${(Math.sin(a) * 4).toFixed(1)})`);
-  });
-}, { passive: true });
+// The marble deals with it
+if (!calm) {
+  $('shades').classList.add('off');
+  const cool = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    cool.disconnect();
+    $('shades').classList.add('on');
+    requestAnimationFrame(() => $('shades').classList.remove('off'));
+  }, { threshold: .55 });
+  cool.observe(document.querySelector('.bust'));
+}
 
 // Winston runs the length of the page with you
 let last = scrollY, rest;
