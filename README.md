@@ -1,6 +1,6 @@
 # winston-portfolio
 
-Portfolio and online resume for Winston Chiem. Serious, with footnotes.
+Portfolio and online resume for Winston Chiem. Mostly serious.
 
 Plain HTML, CSS and JS. No build step: open `index.html`, or run `python3 -m http.server`.
 

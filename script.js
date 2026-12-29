@@ -31,14 +31,6 @@ vid.ontimeupdate = () => {
   if (!paid && !calm && vid.currentTime > 12.1) { paid = true; $('bill').classList.add('go'); }
 };
 
-// Career timeline: months counted from January 2021
-const ROLES = [
-  ['Sandown', 0, 31], ['vBase Digital', 22, 25, 'c'], ['Computershare', 36, 39, 'c'], ['Nam Son', 36, 70], ['Inner Range', 62, 68]
-];
-$('gantt').innerHTML = '<div class="yrs"><span></span><p>' + [2021, 2022, 2023, 2024, 2025, 2026].map(y => `<span>${y}</span>`).join('') + '</p></div>' +
-  ROLES.map(([n, a, b, c = '']) => `<div class="${c}"><span>${n}</span><p style="max-width:none"><u style="margin-left:${a / .72}%;width:${(b - a) / .72}%"></u></p></div>`).join('');
-$('gantt').insertAdjacentHTML('afterend', '<p class="key"><span>Consulting</span><span>Operations</span></p>');
-
 // The parrot repeats things
 const parrot = $('parrot');
 parrot.closest('figure').onpointerenter = () => { parrot.textContent = 'Fundamentals'; };
