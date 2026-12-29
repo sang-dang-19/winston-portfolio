@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Winston Chiem portfolio</title>
-<meta name="claude:search" content="Portfolio and online resume for Winston Chiem, a strategy and operations graduate in Melbourne. Opens with a splash screen and a video introduction, then animated illustrated posters for each job, skills, education, a pet advisory board, a song and contact. Clean serif design with deadpan jokes.">
+<meta name="claude:search" content="Portfolio and online resume for Winston Chiem, a strategy and operations graduate in Melbourne. Opens with a splash screen and video, then animated illustrated job posters that open into full details, skills, education, a talking pet advisory board, a song and contact. Five hidden gems unlock a certificate. Clean serif design with deadpan jokes.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Winston Chiem. Strategy, market entry and operations. University of Melbourne Commerce graduate.">
 <!-- Remove this line when Winston is happy for search engines to find the site. -->
@@ -23,6 +23,7 @@
   <nav aria-label="Sections">
     <a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#board">Board</a><a href="#offduty">Off duty</a>
   </nav>
+  <button id="tally" type="button" aria-label="Fundamentals found: 0 of 5. Get a hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l5 7-10 12L2 10z" fill="#e2453a"/><path d="M7 3h10l-3 7h-4z" fill="#ffb0a5"/><path d="M14 10h8L12 22z" fill="#9c1a22"/><path d="M10 10h4l-2 12z" fill="#c92c31"/></svg><span>0/5</span></button>
   <a class="btn" href="#contact">Contact</a>
 </header>
 
@@ -42,39 +43,83 @@
     <i id="bill" aria-hidden="true"></i>
   </section>
 
+  <section class="nums" aria-label="Winston in numbers">
+    <dl class="wrap">
+      <div><dd data-n="3">3</dd><dt>countries worked in</dt></div>
+      <div><dd data-n="5">5</dd><dt>jobs on the record</dt></div>
+      <div><dd data-n="1">1</dd><dt>CEO presented to</dt></div>
+      <div><dd id="zero">0</dd><dt>trousers worn in snow</dt></div>
+    </dl>
+  </section>
+
   <section id="experience">
     <div class="wrap">
       <h2>Experience</h2>
       <div class="jobs">
         <article>
           <img src="assets/art/munich.svg" width="800" height="600" alt="Illustration: cartoon Winston presenting a rising chart in Munich, under a pretzel sun" loading="lazy">
-          <h3>Computershare</h3>
+          <h3><button class="open" type="button">Computershare</button></h3>
           <p class="meta">Student consultant, Munich, 2024</p>
           <p>Found where to grow in Germany, Austria and Switzerland. Told the CEO.</p>
+          <span class="cue" aria-hidden="true">Read the file</span>
+          <div class="more" hidden>
+            <p class="meta">January to March 2024</p>
+            <ul><li>Assessed expansion across Germany, Austria and Switzerland in a team of four.</li><li>Researched competitors, customers, regulation and the commercial picture.</li><li>Analysed customer groups, market data and past client behaviour to decide who to approach first.</li><li>Co-wrote the final recommendation and presented it to the CEO, senior management and DACH regional managers.</li></ul>
+            <p class="tags"><span>Market research</span><span>Segmentation</span><span>Presenting</span></p>
+            <p class="item">Item acquired: one pretzel.</p>
+          </div>
         </article>
         <article>
           <img src="assets/art/saigon.svg" width="800" height="600" alt="Illustration: cartoon Winston in Ho Chi Minh City watching Singapore through a telescope" loading="lazy">
-          <h3>vBase Digital</h3>
+          <h3><button class="open" type="button">vBase Digital</button></h3>
           <p class="meta">Student consultant, Ho Chi Minh City, 2022 to 2023</p>
           <p>Picked which customers and locations to target first in Singapore. From Vietnam.</p>
+          <span class="cue" aria-hidden="true">Read the file</span>
+          <div class="more" hidden>
+            <p class="meta">November 2022 to January 2023</p>
+            <ul><li>Assessed Singapore market-entry opportunities as part of a consulting team.</li><li>Researched the market, customers and competitors.</li><li>Narrowed it all down to recommended segments and priority locations.</li><li>Helped build the report, presentation and prioritisation matrix, then presented to a senior manager.</li></ul>
+            <p class="tags"><span>Market entry</span><span>Prioritisation</span><span>Reporting</span></p>
+            <p class="item">Item acquired: one long telescope.</p>
+          </div>
         </article>
         <article>
           <img src="assets/art/restaurant.svg" width="600" height="600" alt="Illustration: cartoon Winston behind an enormous bowl of noodle soup" loading="lazy">
-          <h3>Nam Son Restaurant</h3>
+          <h3><button class="open" type="button">Nam Son Restaurant</button></h3>
           <p class="meta">Front of house and operations, 2024 to 2026</p>
           <p>New menus, smoother service, rosters for six. The boss is family.</p>
+          <span class="cue" aria-hidden="true">Read the file</span>
+          <div class="more" hidden>
+            <p class="meta">January 2024 to October 2026</p>
+            <ul><li>Supported staffing, supplier ordering, price discussions, cash reconciliation and customer issues.</li><li>Redesigned menus and service workflows, and helped roll out pricing changes.</li><li>Coordinated rosters of five to six staff per shift.</li><li>Spotted growing demand from Chinese-speaking customers and supported hiring a multilingual waiter.</li></ul>
+            <p class="tags"><span>Operations</span><span>Process improvement</span><span>Rostering</span></p>
+            <p class="item">Item acquired: soup.<button class="gem" type="button" data-g="2" aria-label="A hidden fundamental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l5 7-10 12L2 10z" fill="#e2453a"/><path d="M7 3h10l-3 7h-4z" fill="#ffb0a5"/><path d="M14 10h8L12 22z" fill="#9c1a22"/><path d="M10 10h4l-2 12z" fill="#c92c31"/></svg></button></p>
+          </div>
         </article>
         <article>
           <img src="assets/art/security.svg" width="600" height="600" alt="Illustration: a door-entry panel showing cartoon Winston on its screen with the words Him again" loading="lazy">
-          <h3>Inner Range</h3>
+          <h3><button class="open" type="button">Inner Range</button></h3>
           <p class="meta">Testing specialist, 2026</p>
           <p>Tested and programmed security devices. Pressed every button, professionally.</p>
+          <span class="cue" aria-hidden="true">Read the file</span>
+          <div class="more" hidden>
+            <p class="meta">March to August 2026</p>
+            <ul><li>Production testing for a Melbourne maker of security and access-control systems.</li><li>Device programming.</li></ul>
+            <p class="tags"><span>Testing</span><span>Device programming</span></p>
+            <p class="item">Item acquired: a very clean index finger.</p>
+          </div>
         </article>
         <article>
           <img src="assets/art/sandown.svg" width="600" height="600" alt="Illustration: cartoon Winston chasing two racing greyhounds with a tray of drinks" loading="lazy">
-          <h3>Sandown Greyhound Racing Club</h3>
+          <h3><button class="open" type="button">Sandown Greyhound Racing Club</button></h3>
           <p class="meta">Front of house, 2021 to 2023</p>
           <p>Restaurant, bar and functions. Fast service, faster dogs.</p>
+          <span class="cue" aria-hidden="true">Read the file</span>
+          <div class="more" hidden>
+            <p class="meta">January 2021 to July 2023</p>
+            <ul><li>Supported restaurant service and private functions, working with managers on event requirements.</li><li>Managed guest service, kitchen-pass flow and bar duties during busy events.</li><li>Saw the front-of-house team grow from one or two people to five.</li></ul>
+            <p class="tags"><span>Service</span><span>Events</span><span>Teamwork</span></p>
+            <p class="item">Item acquired: cardio.</p>
+          </div>
         </article>
       </div>
     </div>
@@ -82,7 +127,7 @@
 
   <section class="red">
     <blockquote class="wrap">
-      <p>It’s not just any fundamental, it’s Winston fundamental.</p>
+      <p>It’s not just any fundamental, it’s Winston fundamental<button class="gem" type="button" data-g="1" aria-label="A hidden fundamental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l5 7-10 12L2 10z" fill="#e2453a"/><path d="M7 3h10l-3 7h-4z" fill="#ffb0a5"/><path d="M14 10h8L12 22z" fill="#9c1a22"/><path d="M10 10h4l-2 12z" fill="#c92c31"/></svg></button></p>
       <footer>Winston Chiem, citing Winston Chiem</footer>
     </blockquote>
   </section>
@@ -115,7 +160,7 @@
         <dl>
           <div><dt>University of Melbourne</dt><dd>Bachelor of Commerce, Management and Marketing</dd></div>
           <div><dt>FPT University, Vietnam</dt><dd>International Business, 2022</dd></div>
-          <div><dt>Salesian College Chadstone</dt><dd>2013 to 2019</dd></div>
+          <div><dt>Salesian College Chadstone</dt><dd>2013 to 2019<button class="gem" type="button" data-g="3" aria-label="A hidden fundamental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l5 7-10 12L2 10z" fill="#e2453a"/><path d="M7 3h10l-3 7h-4z" fill="#ffb0a5"/><path d="M14 10h8L12 22z" fill="#9c1a22"/><path d="M10 10h4l-2 12z" fill="#c92c31"/></svg></button></dd></div>
         </dl>
       </div>
     </div>
@@ -125,18 +170,18 @@
     <div class="wrap">
       <h2>Advisory board</h2>
       <div class="board">
-        <figure>
-          <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/><g><path d="M42 198c2-34 24-52 58-52s56 18 58 52z"/><path d="M78 78C62 52 58 18 70 12s24 24 24 58M122 78c16-26 20-60 8-66s-24 24-24 58"/><path d="M100 62c-28 0-42 22-42 48 0 28 18 44 42 44s42-16 42-44c0-26-14-48-42-48z"/></g><circle class="d" cx="82" cy="104" r="5"/><circle class="d" cx="118" cy="104" r="5"/><path class="d" d="M93 120h14l-7 8z"/><path class="l" d="M100 128v8M100 136q-7 7-13 2M100 136q7 7 13 2M76 124l-26-5M76 130l-25 5M124 124l26-5M124 130l25 5"/><path class="d" d="M100 166l-16-9v18zM100 166l16-9v18z"/></svg>
-          <figcaption><b>The Rabbit</b>Growth</figcaption>
-        </figure>
-        <figure>
-          <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/><g><path d="M34 198c0-40 14-64 44-74l44-4c20 14 30 42 32 78z"/><path d="M62 132c-8-34 2-66 34-74 30-8 66 8 78 28 5 9-2 18-14 21-20 5-34 9-42 25z"/></g><circle class="w" cx="112" cy="80" r="10"/><circle class="d" cx="114" cy="80" r="5"/><path class="l" d="M172 92c-18 6-34 6-52 4M164 80l3 2M72 84l8 4M68 98l9 3M68 112l9 2M58 150l10 6M54 168l11 5"/><path class="d" d="M106 160l-16-9v18zM106 160l16-9v18z"/></svg>
-          <figcaption><b>The Lizard</b>Risk</figcaption>
-        </figure>
-        <figure>
-          <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/><g><path d="M40 198c-2-46 16-72 40-84h44c24 14 36 42 34 84z"/><path d="M66 126c-14-40 2-80 40-80 28 0 42 22 40 46-2 20-12 28-20 40z"/></g><path class="d" d="M138 70c22 0 34 18 26 42-5-10-14-14-27-14-6-10-6-20 1-28z"/><circle class="w" cx="114" cy="78" r="11"/><circle class="d" cx="116" cy="78" r="5"/><path class="l" d="M136 100c4 8 12 8 18 4M58 150c10 6 14 20 14 44M142 150c-8 8-12 22-12 44"/><path class="d" d="M100 158l-16-9v18zM100 158l16-9v18z"/></svg>
-          <figcaption><b>The Parrot</b><span id="parrot">Communications</span></figcaption>
-        </figure>
+        <button type="button"><em aria-live="polite"></em>
+          <svg viewBox="0 0 200 200" aria-hidden="true"><g><path d="M42 198c2-34 24-52 58-52s56 18 58 52z"/><path d="M78 78C62 52 58 18 70 12s24 24 24 58M122 78c16-26 20-60 8-66s-24 24-24 58"/><path d="M100 62c-28 0-42 22-42 48 0 28 18 44 42 44s42-16 42-44c0-26-14-48-42-48z"/></g><circle class="d eye" cx="82" cy="104" r="5"/><circle class="d eye" cx="118" cy="104" r="5"/><path class="d" d="M93 120h14l-7 8z"/><path class="l" d="M100 128v8M100 136q-7 7-13 2M100 136q7 7 13 2M76 124l-26-5M76 130l-25 5M124 124l26-5M124 130l25 5"/><path class="d" d="M100 166l-16-9v18zM100 166l16-9v18z"/></svg>
+          <span class="who"><b>The Rabbit</b>Growth</span>
+        </button>
+        <button type="button"><em aria-live="polite"></em>
+          <svg viewBox="0 0 200 200" aria-hidden="true"><g><path d="M34 198c0-40 14-64 44-74l44-4c20 14 30 42 32 78z"/><path d="M62 132c-8-34 2-66 34-74 30-8 66 8 78 28 5 9-2 18-14 21-20 5-34 9-42 25z"/></g><circle class="w" cx="112" cy="80" r="10"/><circle class="d eye" cx="114" cy="80" r="5"/><path class="l" d="M172 92c-18 6-34 6-52 4M164 80l3 2M72 84l8 4M68 98l9 3M68 112l9 2M58 150l10 6M54 168l11 5"/><path class="d" d="M106 160l-16-9v18zM106 160l16-9v18z"/></svg>
+          <span class="who"><b>The Lizard</b>Risk</span>
+        </button>
+        <button type="button"><em aria-live="polite"></em>
+          <svg viewBox="0 0 200 200" aria-hidden="true"><g><path d="M40 198c-2-46 16-72 40-84h44c24 14 36 42 34 84z"/><path d="M66 126c-14-40 2-80 40-80 28 0 42 22 40 46-2 20-12 28-20 40z"/></g><path class="d" d="M138 70c22 0 34 18 26 42-5-10-14-14-27-14-6-10-6-20 1-28z"/><circle class="w" cx="114" cy="78" r="11"/><circle class="d eye" cx="116" cy="78" r="5"/><path class="l" d="M136 100c4 8 12 8 18 4M58 150c10 6 14 20 14 44M142 150c-8 8-12 22-12 44"/><path class="d" d="M100 158l-16-9v18zM100 158l16-9v18z"/></svg>
+          <span class="who"><b>The Parrot</b><span id="parrot">Communications</span></span>
+        </button>
       </div>
     </div>
   </section>
@@ -145,7 +190,7 @@
     <div class="wrap pair">
       <div>
         <h2>Off duty</h2>
-        <p class="lead">Used to run in the snow. In shorts. Blames David Goggins.</p>
+        <p class="lead">Used to run in the snow. In shorts. Blames David Goggins.<button class="gem" type="button" data-g="4" aria-label="A hidden fundamental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l5 7-10 12L2 10z" fill="#e2453a"/><path d="M7 3h10l-3 7h-4z" fill="#ffb0a5"/><path d="M14 10h8L12 22z" fill="#9c1a22"/><path d="M10 10h4l-2 12z" fill="#c92c31"/></svg></button></p>
         <div class="song">
           <img src="assets/img/shorts-in-the-snow.jpg" width="720" height="720" alt="Shorts in the Snow cover art" loading="lazy">
           <div>
@@ -166,7 +211,7 @@
       </figure>
       <div>
         <h2>Employee of the Quarter</h2>
-        <p class="lead">Not him. The poster. He was there for the balloon.</p>
+        <p class="lead">Not him. The poster. He was there for the balloon.<button class="gem" type="button" data-g="5" aria-label="A hidden fundamental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l5 7-10 12L2 10z" fill="#e2453a"/><path d="M7 3h10l-3 7h-4z" fill="#ffb0a5"/><path d="M14 10h8L12 22z" fill="#9c1a22"/><path d="M10 10h4l-2 12z" fill="#c92c31"/></svg></button></p>
       </div>
     </div>
   </section>
@@ -183,6 +228,28 @@
 <footer class="foot">
   <p class="wrap legal"><span>Winston Chiem, Melbourne</span><button id="policy" type="button">Feedback policy</button></p>
 </footer>
+
+<div id="run" aria-hidden="true"><svg id="runner" viewBox="-14 -4 128 244" aria-hidden="true"><g class="lb"><path d="M44 166l-4 34-34 10" fill="none" stroke="#d79f75" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2 198l-4 20 14 2z" fill="#ffc72c" stroke="#ffc72c" stroke-width="7" stroke-linejoin="round"/></g><g class="la"><path d="M58 166l26 16-6 40" fill="none" stroke="#e9b78e" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 224h24l3 7H72z" fill="#ffc72c" stroke="#ffc72c" stroke-width="7" stroke-linejoin="round"/></g><path d="M20 90l-22 24 20 20" fill="none" stroke="#e9b78e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 78c14-8 38-8 52 0l-2 70H26z" fill="#4f8fd0"/><path d="M24 142h52l12 38-26 6-12-18-14 18-22-6z" fill="#e4452f"/><path d="M80 90l18 24 16-18" fill="none" stroke="#e9b78e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect x="42" y="56" width="16" height="18" fill="#d79f75"/><ellipse cx="27" cy="40" rx="5" ry="7" fill="#d79f75"/><ellipse cx="73" cy="40" rx="5" ry="7" fill="#d79f75"/><path d="M28 32c0-14 10-20 22-20s22 6 22 20c0 20-8 34-22 34S28 52 28 32z" fill="#e9b78e"/><path d="M26 36C20 8 38 0 52 2c20-2 28 14 22 34-3-10-6-14-12-17-12 4-24 3-30 1-3 4-5 9-6 16z" fill="#191619"/><g fill="#fff8" stroke="#5d5046" stroke-width="2"><rect x="31" y="32" width="16" height="13" rx="5"/><rect x="53" y="32" width="16" height="13" rx="5"/><path d="M47 36h6" fill="none"/></g><circle cx="40" cy="38" r="2.4" fill="#191619"/><circle cx="61" cy="38" r="2.4" fill="#191619"/><path d="M41 49q9 11 18 0z" fill="none" stroke="#8c3a34" stroke-width="2.6" stroke-linecap="round"/><path d="M27 22c14-6 32-6 46 0v7c-14-6-32-6-46 0z" fill="#cf2f34"/></svg></div>
+<div id="toast" popover="manual" role="status"></div>
+
+<dialog id="file" aria-labelledby="fileh">
+  <img id="fileart" alt="">
+  <div class="body">
+    <h2 id="fileh" tabindex="-1" autofocus></h2>
+    <div id="filetext"></div>
+    <p class="acts"><button class="btn" id="prev" type="button">Previous</button><button class="btn" id="next" type="button">Next</button><button class="btn solid" id="shut" type="button">Close</button></p>
+  </div>
+</dialog>
+
+<dialog id="cert" aria-labelledby="certh">
+  <div class="paper">
+    <h2 id="certh">Certificate of fundamentals</h2>
+    <p>The bearer has embraced all five.</p>
+    <ol><li>Do the research</li><li>Know the customer</li><li>Show your working</li><li>Wear shorts</li><li>Take the balloon</li></ol>
+    <p class="paw"><svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#191619"><ellipse cx="30" cy="40" rx="14" ry="12"/><ellipse cx="11" cy="27" rx="5" ry="7"/><ellipse cx="23" cy="15" rx="5" ry="8"/><ellipse cx="38" cy="15" rx="5" ry="8"/><ellipse cx="50" cy="27" rx="5" ry="7"/></g></svg>Witnessed by the Rabbit</p>
+  </div>
+  <form method="dialog"><button class="btn solid">Frame it</button></form>
+</dialog>
 
 <dialog id="feedback" aria-labelledby="fh">
   <h2 id="fh">Feedback policy</h2>
