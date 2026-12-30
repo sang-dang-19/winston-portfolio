@@ -16,20 +16,34 @@ const tick = now => {
   if (p < 100) requestAnimationFrame(tick);
 };
 requestAnimationFrame(tick);
-$('splash').onclick = () => {
-  $('splash').classList.add('skip');
-  document.documentElement.style.setProperty('--start', '0s');
+$('splash').onclick = () => $('splash').classList.add('skip');
+
+// Money, on request
+const rain = (box, n) => {
+  if (calm) return;
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement('i');
+    b.className = 'bill';
+    b.style.cssText = `left:${Math.random() * 100}%;animation-delay:${Math.random() * 1.2}s`;
+    b.onanimationend = () => b.remove();
+    box.append(b);
+  }
+};
+let spent = 0;
+$('throw').onclick = () => {
+  rain(document.body, 16);
+  $('throw').textContent = ['Throw more money', 'Request more budget', 'Throw money'][spent++ % 3];
 };
 
-// Video. When he throws the money, one note makes it out of the frame.
+// Video cover letter. Plays only while it is on screen.
 const vid = $('pitch');
+let wanted = !calm;
 vid.onplay = vid.onpause = () => { $('pause').textContent = vid.paused ? 'Play video' : 'Pause video'; };
-$('pause').onclick = () => vid.paused ? vid.play().catch(() => {}) : vid.pause();
-if (calm) vid.onpause(); else vid.play().catch(() => vid.onpause());
-let paid = false;
-vid.ontimeupdate = () => {
-  if (!paid && !calm && vid.currentTime > 12.1) { paid = true; $('bill').classList.add('go'); }
-};
+$('pause').onclick = () => { wanted = vid.paused; if (wanted) vid.play().catch(() => {}); else vid.pause(); };
+vid.onpause();
+new IntersectionObserver(es => {
+  if (es[0].isIntersecting && wanted) vid.play().catch(() => {}); else vid.pause();
+}, { threshold: .25 }).observe(vid);
 
 // Numbers count up the first time they are seen. Zero tries its best.
 const nums = new IntersectionObserver(es => {
@@ -44,35 +58,9 @@ const nums = new IntersectionObserver(es => {
 }, { threshold: .4 });
 nums.observe(document.querySelector('.nums'));
 
-// Job files
-const jobs = [...document.querySelectorAll('.jobs article')];
-let job = 0;
-const openJob = n => {
-  job = (n + jobs.length) % jobs.length;
-  const a = jobs[job];
-  const pic = a.querySelector('.meme').dataset;
-  $('fileart').src = pic.art;
-  $('fileart').alt = pic.alt;
-  $('fileh').textContent = a.querySelector('.open').textContent;
-  const role = document.createElement('p');
-  role.textContent = a.querySelector('.meta').textContent.split(',')[0];
-  $('filetext').replaceChildren(role, ...a.querySelector('.more').cloneNode(true).children);
-  $('file').scrollTop = 0;
-  if (!$('file').open) $('file').showModal();
-  $('file').scrollTop = 0;
-};
-jobs.forEach((a, i) => { a.querySelector('.open').onclick = () => openJob(i); });
-$('prev').onclick = () => openJob(job - 1);
-$('next').onclick = () => openJob(job + 1);
-$('shut').onclick = () => $('file').close();
-$('file').onkeydown = e => {
-  if (e.key === 'ArrowRight') openJob(job + 1);
-  if (e.key === 'ArrowLeft') openJob(job - 1);
-};
-
 // Hidden fundamentals
 const FOUND = { 1: 'Do the research', 2: 'Know the customer', 3: 'Show your working', 4: 'Wear shorts', 5: 'Take the balloon' };
-const HINTS = { 1: 'One is where Winston quotes Winston.', 2: 'One fell in the soup. Read the restaurant file.', 3: 'One stayed behind at school.', 4: 'One went for a run.', 5: 'One is near an award he did not win.' };
+const HINTS = { 1: 'One is where Winston quotes Winston.', 2: 'One fell in the soup. Open the restaurant details.', 3: 'One stayed behind at school.', 4: 'One went for a run.', 5: 'One is near an award he did not win.' };
 const got = new Set();
 let fade;
 const toast = text => {
@@ -84,14 +72,7 @@ const toast = text => {
 const certify = () => {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   $('cert').showModal();
-  if (calm) return;
-  for (let i = 0; i < 14; i++) {
-    const b = document.createElement('i');
-    b.className = 'bill2';
-    b.style.cssText = `left:${Math.random() * 100}%;animation-delay:${Math.random() * 1.4}s`;
-    b.onanimationend = () => b.remove();
-    $('cert').append(b);
-  }
+  rain($('cert'), 14);
 };
 document.addEventListener('click', e => {
   const g = e.target.closest('.gem');
@@ -124,24 +105,41 @@ const SAYS = [
   };
 });
 // The marble deals with it
+let cool = true;
+const wear = on => {
+  cool = on;
+  $('shades').classList.toggle('off', !on);
+  $('cool').textContent = on ? 'Remove sunglasses' : 'Return sunglasses';
+};
+$('cool').onclick = () => wear(!cool);
 if (!calm) {
   $('shades').classList.add('off');
-  const cool = new IntersectionObserver(es => {
+  const drop = new IntersectionObserver(es => {
     if (!es[0].isIntersecting) return;
-    cool.disconnect();
-    $('shades').classList.add('on');
-    requestAnimationFrame(() => $('shades').classList.remove('off'));
-  }, { threshold: .55 });
-  cool.observe(document.querySelector('.bust'));
+    drop.disconnect();
+    if (cool) wear(true);
+  }, { threshold: .5 });
+  drop.observe(document.querySelector('.bust'));
 }
 
-// Winston runs the length of the page with you
+// The pill marks where you are
+const links = [...document.querySelectorAll('#pill a')].filter(a => a.offsetParent);
+const spots = [...document.querySelectorAll('main section')];
+const mark = () => {
+  const here = spots.findLast(s => s.getBoundingClientRect().top < innerHeight * .45);
+  links.forEach(a => {
+    if (here && a.hash === '#' + here.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+};
+
+// Winston runs the length of the pill as you read
 let last = scrollY, rest;
 const jog = () => {
   const max = document.documentElement.scrollHeight - innerHeight;
-  $('run').style.transform = `translateX(${Math.min(1, scrollY / max) * (document.documentElement.clientWidth - 34)}px)`;
+  $('run').style.transform = `translateX(${Math.min(1, scrollY / max) * ($('pill').clientWidth - 68)}px)`;
   if (scrollY !== last) { $('run').classList.toggle('back', scrollY < last); $('run').classList.add('go'); }
   last = scrollY;
+  mark();
   clearTimeout(rest);
   rest = setTimeout(() => $('run').classList.remove('go'), 160);
 };
@@ -149,12 +147,20 @@ addEventListener('scroll', jog, { passive: true });
 addEventListener('resize', jog);
 jog();
 
-// Anthem
+// Anthem. Both play buttons drive the same song.
 const audio = new Audio();
 audio.preload = 'none'; audio.src = 'assets/audio/shorts-in-the-snow.mp3';
-$('song').onclick = () => audio.paused ? audio.play().catch(() => {}) : audio.pause();
-audio.onplay = audio.onpause = () => { $('song').textContent = audio.paused ? 'Listen' : 'Pause'; };
-audio.ontimeupdate = () => { $('seek').style.transform = `scaleX(${audio.currentTime / (audio.duration || 177)})`; };
+const plays = document.querySelectorAll('[data-song]');
+plays.forEach(b => { b.onclick = () => audio.paused ? audio.play().catch(() => toast('The song could not load.')) : audio.pause(); });
+audio.onplay = audio.onpause = () => plays.forEach(b => {
+  b.classList.toggle('on', !audio.paused);
+  b.setAttribute('aria-label', `${audio.paused ? 'Play' : 'Pause'} Shorts in the Snow`);
+});
+audio.ontimeupdate = () => {
+  const t = Math.floor(audio.currentTime);
+  $('seek').style.transform = `scaleX(${audio.currentTime / (audio.duration || 177)})`;
+  $('now').textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+};
 
 // Feedback policy
 $('policy').onclick = () => $('feedback').showModal();

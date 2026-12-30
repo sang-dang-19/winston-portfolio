@@ -4,13 +4,15 @@ Portfolio and online resume for Winston Chiem. Mostly serious.
 
 Plain HTML, CSS and JS. No build step: open `index.html`, or run `python3 -m http.server`.
 
-- **Job details, pets and hidden gems:** copy lives in `index.html` (`.more` blocks) and `script.js` (`FOUND`, `HINTS`, `SAYS`).
+- **Copy:** in `index.html`. Gem names, hints and what the pets say are in `script.js` (`FOUND`, `HINTS`, `SAYS`).
+- **Photo rule:** Winston is in colour, everything else is black and white with one red accent.
+- **Hero:** `hero.jpg` for wide screens (the wall behind him is extended), `hero-tall.jpg` for phones.
 - **Contact link:** the `CONTACT` constant at the top of `script.js`.
 - **Search engines:** blocked by the `noindex` tag in `index.html` until Winston approves the site.
 
 ## Stock photos
 
-In `assets/stock`, from Pexels under the [Pexels license](https://www.pexels.com/license/). Cropped, with drawings added on the page.
+In `assets/stock`, from Pexels under the [Pexels license](https://www.pexels.com/license/). Cropped and made black and white, with drawings added on the page.
 
 - `munich.jpg`: https://www.pexels.com/photo/19652720/
 - `saigon.jpg`: https://www.pexels.com/photo/31212963/
