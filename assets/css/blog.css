@@ -1,0 +1,15 @@
+body{margin:0;background:#fff}
+a{color:#c4262e}a:hover{color:#8d1620}
+:focus-visible{outline:3px solid #f0752b;outline-offset:3px}
+.tile>img{transition:transform 1.1s cubic-bezier(.28,.11,.32,1)}.post:hover .tile>img{transform:scale(1.045)}
+.post h2 a::after,.post h3 a::after{content:'';position:absolute;inset:0;border-radius:28px}
+.tap{transition:transform .35s cubic-bezier(.28,.11,.32,1)}.tap:hover{transform:scale(1.05)}.tap:active{transform:scale(.96)}
+.pill a{transition:background .3s}.pill a:not(.go):hover{background:#ffffff24;color:#fff}.go:hover{color:#111113!important}
+@keyframes in{from{opacity:0;transform:translateY(34px)}}@keyframes zoom{from{opacity:0;transform:scale(.94)}}@keyframes settle{from{transform:scale(1.18)}}@keyframes fill{from{transform:scaleX(0)}}
+.a1{animation:in 1.1s cubic-bezier(.28,.11,.32,1)}.a2{animation:in 1.1s cubic-bezier(.28,.11,.32,1) .12s backwards}.a3{animation:zoom 1.3s cubic-bezier(.28,.11,.32,1) .24s backwards}
+.bar{display:none}
+@supports(animation-timeline:view()){
+.settle{animation:settle linear both;animation-timeline:view();animation-range:cover 0% cover 75%}
+.bar{display:block;transform-origin:0 50%;animation:fill linear both;animation-timeline:scroll(root)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bar{display:none}}
