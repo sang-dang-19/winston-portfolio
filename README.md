@@ -6,7 +6,7 @@ Plain HTML, CSS and JS. No build step: run `python3 -m http.server` and open it.
 
 - **Main page:** `index.html`, `assets/css/main.css`
 - **Blog:** `blog/index.html`, one folder per post, `assets/css/blog.css`. To add a post, copy a post folder and add a card to `blog/index.html`.
-- **Script:** `assets/js/site.js` (reveals, splash, chapter sheets, glasses switch, counters, song)
+- **Script:** `assets/js/site.js` (reveals, splash, chapter sheets, glasses switch, counters, intro video, song, scroll bar, bottom nav)
 - **Scroll scenes:** CSS scroll timelines. Browsers without them, and people who ask for reduced motion, get a simpler page.
 - **LinkedIn links** currently open a people search for Winston. Replace `linkedin.com/search/results/...` in every page with his profile URL.
 - **Search engines:** blocked by the `noindex` tag on every page until Winston approves the site.
